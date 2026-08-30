@@ -1,0 +1,26 @@
+name: Ansible CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Ansible
+        run: |
+          python3 -m pip install ansible
+
+      - name: Check Ansible syntax
+        run: |
+          ansible-playbook --syntax-check -i inventory/hosts.ini playbooks/site.yml
+          ansible-playbook --syntax-check -i inventory/hosts.ini playbooks/nginx.yml
